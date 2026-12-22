@@ -17,9 +17,15 @@ https://make.fun/bounty/u-quiet-pika-28-9142-left-on-read-one-sentence-your-cae8
 python3 main.py
 ```
 
-The program validates the sentence (1–240 characters, a single sentence,
-no links or handles) and writes it to `$MAKEFUN_OUTPUT_DIR/entry.txt`
-when that variable is set, otherwise to `/output/entry.txt`.
+Before writing anything, the program validates the sentence rule by
+rule — 1–240 characters and not only white space, exactly one sentence
+closed by a single terminal mark, no links, bare domains, account
+handles, hashtags or file references, and no control or invisible
+formatting characters — with a specific error code and message for
+whichever rule fails. The validated text is then written atomically
+(temporary file plus rename, read back and verified) to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set, otherwise
+to `/output/entry.txt`.
 
 ## License
 
